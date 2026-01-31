@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ NIZAM NEW ERA ★</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+        }
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 255, 0.8);
+            z-index: 9999;
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 25px;
+            border: 4px solid #00ffff;
+            background: rgba(0, 20, 30, 0.9);
+            position: relative;
+            box-shadow: 0 0 50px #00ffff;
+            image-rendering: pixelated;
+        }
+        .pixel-logo {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            image-rendering: pixelated;
+            border: 3px solid #00ffff;
+            background: #000;
+            padding: 5px;
+            filter: contrast(1.2) grayscale(100%) brightness(1.1);
+        }
+        .pixel-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated;
+        }
+        h1 {
+            font-size: 2.8rem;
+            text-shadow: 0 0 15px #00ffff, 2px 2px 0 #000;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-align: center;
+            color: #00ffff;
+        }
+        .subtitle {
+            color: #88ffff;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 1px dashed #00ffff;
+            padding-bottom: 15px;
+        }
+        .creator {
+            color: #ffaa00;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+        }
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .link-btn {
+            background: #000;
+            color: #00ffff;
+            border: 2px solid #00ffff;
+            padding: 18px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            image-rendering: pixelated;
+            border-radius: 5px;
+        }
+        .link-btn:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 25px #00ffff;
+            transform: scale(1.03);
+        }
+        .qr-section {
+            margin: 40px 0;
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #ff00ff;
+            background: rgba(20, 0, 30, 0.7);
+        }
+        .qr-title {
+            color: #ff00ff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .qr-box {
+            display: inline-block;
+            border: 3px solid #ff00ff;
+            padding: 10px;
+            background: #000;
+            margin: 15px 0;
+        }
+        .qr-box img {
+            width: 200px;
+            height: 200px;
+            image-rendering: pixelated;
+            border: 1px solid #888;
+        }
+        .download-btn {
+            display: block;
+            width: 220px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #000;
+            color: #ff00ff;
+            border: 2px solid #ff00ff;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            image-rendering: pixelated;
+            border-radius: 5px;
+        }
+        .download-btn:hover {
+            background: #ff00ff;
+            color: #000;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #888;
+            font-size: 0.8rem;
+            border-top: 1px dashed #00ffff;
+            padding-top: 20px;
+        }
+        .year {
+            color: #ffff00;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .pixel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 255, 255, 0.03) 1px, rgba(0, 255, 255, 0.03) 2px);
+            pointer-events: none;
+            z-index: 9998;
+        }
+        .glitch {
+            animation: glitch 0.5s infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="noise"></div>
+    <div class="pixel-overlay"></div>
+
+    <div class="container" id="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="pixel-logo">
+                <img src="https://i.ibb.co.com/VcBvvTVJ/IMG-20251226-201840.png" id="logo-pixel">
+            </div>
+            <h1>//CILZZHOST\\</h1>
+            <p class="subtitle">★NIZAM NEW ERA★</p>
+            <p class="creator">Created by NARUTOXZ • 2026</p>
+        </div>
+
+        <!-- Links -->
+        <div class="links">
+            <a href="https://tiktok.com/@jieradnijam" class="link-btn" target="_blank">
+                <i class="fab fa-tiktok"></i> TIKTOK
+            </a>
+            <a href="https://youtube.com/@oficial_nizam_projek?si=AHJY7VExwW1QB9i3" class="link-btn" target="_blank">
+                <i class="fab fa-youtube"></i> YOUTUBE
+            </a>
+            <a href="https://whatsapp.com/channel/0029VawohbNA89Mr00rWQP2P" class="link-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> WHATSAPP CHANNEL
+            </a>
+        </div>
+
+        <!-- QRIS Section -->
+        <div class="qr-section">
+            <h3 class="qr-title"><i class="fas fa-qrcode"></i> QRIS DONATION</h3>
+            <p>Support this network via QRIS</p>
+            <div class="qr-box">
+                <img src="https://i.ibb.co.com/WNLxZssp/qr-ID1024360714025-04-04-25-174373281-1743732813413.jpg" id="qris-img">
+            </div>
+            <button class="download-btn" id="download-qr">
+                <i class="fas fa-download"></i> DOWNLOAD QRIS IMAGE
+            </button>
+            <p style="margin-top:10px; font-size:0.9rem; color:#aaa;">PNG • 200x200px • High Quality</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 - <span class="year">2026</span> ★ NIZAM NEW ERA ★</p>
+            <p>System Version: NarutoXz v1.21 • Access Granted</p>
+            <p style="color:#444;">All connections are encrypted and logged</p>
+        </div>
+    </div>
+
+    <script>
+        // Config
+        const LINKS = {
+            tiktok: "https://tiktok.com/@jieradnijam",
+            youtube: "https://youtube.com/@oficial_nizam_projek?si=AHJY7VExwW1QB9i3",
+            whatsapp: "https://whatsapp.com/channel/0029VawohbNA89Mr00rWQP2P",
+            qris: "https://i.ibb.co.com/WNLxZssp/qr-ID1024360714025-04-04-25-174373281-1743732813413.jpg",
+            photo: "https://i.ibb.co.com/VcBvvTVJ/IMG-20251226-201840.png"
+        };
+
+        // Set images
+        document.getElementById('logo-pixel').src = LINKS.photo;
+        document.getElementById('qris-img').src = LINKS.qris;
+
+        // Download QRIS
+        document.getElementById('download-qr').addEventListener('click', function() {
+            const link = document.createElement('a');
+            link.href = LINKS.qris;
+            link.download = 'NIZAM_NEW_ERA_QRIS_DONATION.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Effect
+            const btn = this;
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> DOWNLOADED!';
+            btn.style.background = '#ff00ff';
+            btn.style.color = '#000';
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 1500);
+        });
+
+        // Link confirmation
+        document.querySelectorAll('.link-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> REDIRECTING...';
+                setTimeout(() => {
+                    window.open(btn.href, '_blank');
+                    btn.innerHTML = original;
+                }, 800);
+            });
+        });
+
+        // Glitch effect
+        setInterval(() => {
+            if (Math.random() > 0.85) {
+                const container = document.getElementById('main-container');
+                container.classList.add('glitch');
+                setTimeout(() => container.classList.remove('glitch'), 400);
+            }
+        }, 2000);
+
+        // Visitor counter
+        const visitor = Math.floor(Math.random() * 9999) + 1000;
+        document.querySelector('.footer').innerHTML += `<p>Visitor #${visitor} • Access Time: ${new Date().toLocaleTimeString()}</p>`;
+    </script>
+</body>
+</html>
